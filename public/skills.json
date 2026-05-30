@@ -1,0 +1,67 @@
+[
+    {
+        "category": "Programming Languages",
+        "items": [
+            "JavaScript (ES6+)",
+            "TypeScript"
+        ]
+    },
+    {
+        "category": "Frontend Development",
+        "items": [
+            "React.js",
+            "Next.js",
+            "Vue.js",
+            "Redux",
+            "Tailwind CSS",
+            "Bootstrap",
+            "SCSS",
+            "Material UI",
+            "Ant Design",
+            "Next UI",
+            "ShadCN",
+            "Material Tailwind",
+            "DaisyUI"
+        ]
+    },
+    {
+        "category": "Backend Development",
+        "items": [
+            "Node.js",
+            "Express.js",
+            "Nest.js",
+            "MongoDB",
+            "Mongoose",
+            "PostgreSQL",
+            "Firebase",
+            "Socket.io",
+            "JWT",
+            "RESTful APIs"
+        ]
+    },
+    {
+        "category": "Concepts & Architecture",
+        "items": [
+            "Full Stack Development",
+            "SPA (Single Page Applications)",
+            "Microservices",
+            "API Development",
+            "Async & Concurrency",
+            "Design Patterns",
+            "Distributed Systems",
+            "Authentication",
+            "Problem Solving"
+        ]
+    },
+    {
+        "category": "Tools & Platforms",
+        "items": [
+            "Git",
+            "GitHub",
+            "Docker",
+            "Vercel",
+            "Netlify",
+            "Axios"
+        ]
+    }
+]

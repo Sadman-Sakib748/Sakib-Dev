@@ -1,0 +1,226 @@
+{
+    "projectsData": [
+        {
+            "title": "Daily Price E-Commerce",
+            "description": "A full-featured e-commerce web application designed with modern technologies, offering product management, secure authentication, order handling, and analytics dashboard for better user experience.",
+            "image": "https://i.ibb.co/84PbRxPq/Screenshot-2025-07-30-185753.jpg",
+            "technologies": [
+                "React.js",
+                "Tailwind CSS",
+                "React Hook Form",
+                "Recharts",
+                "Node.js",
+                "Express.js",
+                "MongoDB",
+                "JWT"
+            ],
+            "category": "Web Application",
+            "status": "Completed",
+            "features": [
+                "Real-time inventory management",
+                "Secure payment processing",
+                "User authentication with JWT",
+                "Admin dashboard for product control",
+                "Analytics and sales reporting",
+                "Responsive UI design",
+                "Order management system",
+                "Fast and optimized performance"
+            ],
+            "links": {
+                "live": "https://assignment-12-52342.web.app/",
+                "github": "https://github.com/Sadman-Sakib748/e-comarse-client"
+            }
+        },
+         {
+            "title": "HobbyHub",
+            "description": "HobbyHub is an interactive community platform built with Next.js where users can discover, create, and manage hobby-based groups. It connects enthusiasts, enables collaboration, and provides a smooth experience for exploring and sharing different hobbies.",
+            "image": "https://i.ibb.co.com/fG9Bfhv2/Screenshot-2026-05-31-002834.png",
+            "technologies": [
+                "Next.js",
+                "Node.js",
+                "Express.js",
+                "MongoDB",
+                "Tailwind CSS",
+                "Firebase Authentication"
+            ],
+            "category": "Web Application",
+            "status": "Completed",
+            "team": "Solo",
+            "features": [
+                "Create and manage hobby groups",
+                "Join and explore community activities",
+                "Secure authentication system",
+                "Protected routes for users",
+                "Responsive and modern UI",
+                "Database integration with MongoDB",
+                "Full CRUD functionality",
+                "Fast performance with Next.js optimization"
+            ],
+            "links": {
+                "live": "https://event-hub-green.vercel.app/",
+                "github": "https://github.com/Sadman-Sakib748/nextJS-Event-Hubby"
+            }
+        },
+        {
+            "title": "Genesis Carpenter",
+            "description": "Genesis Carpenter is a professional business portfolio website that showcases completed works, services, and project details. It features a modern UI, secure authentication system, and a dynamic admin panel for full website management.",
+            "image": "https://i.ibb.co.com/6cqCTb4d/Screenshot-2026-05-31-003301.png",
+            "technologies": [
+                "JavaScript",
+                "Next.js",
+                "Redux",
+                "Ant Design",
+                "Node.js",
+                "Express.js",
+                "MongoDB",
+                "Tailwind CSS"
+            ],
+            "category": "Business Portfolio",
+            "status": "Completed",
+            "features": [
+                "Showcase of business projects and works",
+                "Secure authentication system",
+                "Dynamic admin dashboard",
+                "Full website content management",
+                "Responsive and modern UI design",
+                "Project details with rich information view",
+                "Database integration with MongoDB",
+                "Optimized performance with Next.js"
+            ],
+            "links": {
+                "live": "https://genesiscarpenter.vercel.app/",
+                "github": "https://github.com/Sadman-Sakib748/contraction-client"
+            }
+        },
+        {
+            "title": "Book Review",
+            "description": "A comprehensive book review platform for scheduling posts, analyzing engagement, and managing book reviews.",
+            "image": "https://i.ibb.co.com/YHJSb9r/Screenshot-2026-05-31-024534.png",
+            "technologies": [
+                "React js",
+                "Express.js",
+                "Firebase"
+            ],
+            "category": "SaaS Platform",
+            "status": "Completed",
+            "features": [
+                "Multi-platform posting",
+                "Engagement analytics",
+                "Content calendar",
+                "Team collaboration",
+                "Automated responses"
+            ],
+            "links": {
+                "live": "https://next-js-97ee7.web.app/",
+                "github": "https://github.com/Sadman-Sakib748/ejp-c"
+            }
+        },
+        {
+            "title": "Optimizify – Portfolio Management System",
+            "description": "A modern and responsive portfolio management platform that enables users to showcase projects with a clean UI, smooth navigation, and optimized user experience.",
+            "image": "https://i.ibb.co/JRM6hdBb/Screenshot-2026-05-31-001442.png",
+            "technologies": [
+                "Next.js",
+                "React.js",
+                "Tailwind CSS",
+                "Shadcn UI",
+                "Framer Motion"
+            ],
+            "category": "Web Application",
+            "status": "Completed",
+            "features": [
+                "Modern and responsive user interface",
+                "Project showcase and portfolio management",
+                "Interactive animations and transitions",
+                "Mobile-friendly design",
+                "Fast page loading and optimized performance",
+                "Reusable component architecture",
+                "Clean and intuitive user experience",
+                "SEO-friendly Next.js structure"
+            ],
+            "links": {
+                "live": "https://optimize-a5j1.vercel.app/",
+                "github": "https://github.com/Sadman-Sakib748/optimize"
+            }
+        },
+        {
+            "title": "Playful Delights",
+            "description": "Playful Delights is a full-stack toy inventory management platform that allows authenticated users to add, update, view, and delete toy listings with ease. The application features an engaging UI, smooth animations, secure authentication, and seamless database integration for efficient inventory management.",
+            "image": "https://i.ibb.co.com/QFB5W8Lh/Screenshot-2026-05-31-002215.png",
+            "technologies": [
+                "JavaScript",
+                "React.js",
+                "Node.js",
+                "Express.js",
+                "MongoDB",
+                "Tailwind CSS",
+                "Firebase Authentication"
+            ],
+            "category": "Web Application",
+            "status": "Completed",
+            "features": [
+                "Secure user authentication with Firebase",
+                "Add, update, and delete toy listings",
+                "Private routes for protected user access",
+                "Responsive and mobile-friendly design",
+                "Interactive animations and modern UI",
+                "MongoDB database integration",
+                "RESTful API with Express.js",
+                "Real-time inventory management"
+            ],
+            "links": {
+                "live": "https://assignment-11-a4819.web.app/",
+                "github": "https://github.com/Sadman-Sakib748/Playful-Delights"
+            }
+        },
+        {
+            "title": "Fashon",
+            "description": "An online fashion store with seamless shopping experience and responsive design.",
+            "image": "https://i.ibb.co.com/Kpw2xGmg/Screenshot-2025-08-17-160602.png",
+            "technologies": [
+                "React js",
+                "Node js",
+                "Express.js",
+                "MongoDB"
+            ],
+            "category": "E-Commerce",
+            "status": "In Progress",
+            "features": [
+                "Smart device control",
+                "Product filtering",
+                "Shopping cart",
+                "Payment integration",
+                "Order tracking"
+            ],
+            "links": {
+                "live": "",
+                "github": "https://github.com/Sadman-Sakib748/fashon"
+            }
+        },
+        {
+            "title": "Viscart Store",
+            "description": "Viscart is a modern and responsive e-commerce platform built with React, Tailwind CSS, and Firebase.",
+            "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+            "technologies": [
+                "React",
+                "Node.js",
+                "MongoDB",
+                "Express.js",
+                "Firebase"
+            ],
+            "category": "E-Commerce",
+            "status": "In Progress",
+            "features": [
+                "User authentication",
+                "Product management",
+                "Order processing",
+                "Payment gateway",
+                "Admin dashboard"
+            ],
+            "links": {
+                "live": "",
+                "github": "https://github.com/Sadman-Sakib748/viscart-store"
+            }
+        }
+    ]
+}

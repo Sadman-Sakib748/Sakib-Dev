@@ -1,0 +1,33 @@
+[
+  {
+    "title": "Frontend Developer Intern",
+    "company": "softworldit.com",
+    "location": "Dhaka, Bangladesh",
+    "period": "Aug 2025 - Oct 2025",
+    "type": "INTERNSHIP",
+    "description": "Worked as a frontend development intern, contributing to building responsive and interactive web applications using modern frontend technologies.",
+    "responsibilities": [
+      "Developed responsive UI components using React.js and Next.js",
+      "Translated Figma designs into pixel-perfect web interfaces",
+      "Integrated RESTful APIs with frontend applications",
+      "Used Tailwind CSS, DaisyUI, and Material UI for styling",
+      "Collaborated with backend developers and team members to implement features",
+      "Fixed UI bugs and improved application performance"
+    ],
+    "technologies": [
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "DaisyUI",
+      "Material UI",
+      "RESTful APIs"
+    ],
+    "achievements": [
+      "Improved UI responsiveness across multiple devices",
+      "Successfully delivered assigned frontend features on time",
+      "Gained hands-on experience in real-world production codebase"
+    ]
+  }
+]

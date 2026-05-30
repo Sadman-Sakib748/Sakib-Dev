@@ -1,0 +1,127 @@
+import { useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Calendar, Users, Code2, Sparkles, Rocket, Layers, Briefcase, ChevronDown, Filter, X } from "lucide-react";
+
+// Modal for project details - Fixed with proper cleanup
+const ProjectModal = ({ project, onClose, isOpen }) => {
+    useEffect(() => {
+        const handleEscKey = (e) => {
+            if (e.key === 'Escape' && isOpen) {
+                onClose();
+            }
+        };
+        window.addEventListener('keydown', handleEscKey);
+        return () => {
+            window.removeEventListener('keydown', handleEscKey);
+        };
+    }, [onClose, isOpen]);
+
+    if (!project) return null;
+
+    return (
+        <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto"
+            style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
+        >
+            <motion.div
+                initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300, duration: 0.3 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl"
+            >
+                <button
+                    onClick={onClose}
+                    className="absolute top-4 right-4 z-10 p-2 bg-gray-900/80 rounded-full hover:bg-gray-700 transition-colors backdrop-blur-sm"
+                    aria-label="Close modal"
+                >
+                    <X className="w-5 h-5" />
+                </button>
+
+                <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-64 object-cover rounded-t-2xl"
+                    onError={(e) => {
+                        e.target.src = '/fallback-image.jpg';
+                    }}
+                />
+
+                <div className="p-6">
+                    <h2 className="text-2xl font-bold text-pink-400 mb-2">{project.title}</h2>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                        <span className="px-2 py-1 bg-pink-500/20 rounded-full text-xs text-pink-400">{project.category}</span>
+                        <span className="px-2 py-1 bg-green-500/20 rounded-full text-xs text-green-400">{project.status}</span>
+                    </div>
+
+                    <p className="text-gray-300 mb-4 leading-relaxed">{project.description}</p>
+
+                    {project.duration && project.duration !== "N/A" && (
+                        <div className="grid grid-cols-2 gap-4 mb-4">
+                            <div className="flex items-center gap-2 text-gray-400">
+                                <Calendar className="w-4 h-4 text-pink-400" />
+                                <span className="text-sm">{project.duration}</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-gray-400">
+                                <Users className="w-4 h-4 text-purple-400" />
+                                <span className="text-sm">{project.team}</span>
+                            </div>
+                        </div>
+                    )}
+
+                    <div className="mb-4">
+                        <h3 className="font-semibold text-white mb-2">Technologies</h3>
+                        <div className="flex flex-wrap gap-2">
+                            {project.technologies.map((tech, i) => (
+                                <span key={i} className="px-2 py-1 bg-gray-700 rounded-lg text-xs text-gray-300">
+                                    {tech}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
+                    {project.features && project.features.length > 0 && (
+                        <div className="mb-4">
+                            <h3 className="font-semibold text-white mb-2">Key Features</h3>
+                            <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                {project.features.map((feature, i) => (
+                                    <li key={i} className="flex items-start gap-2 text-sm text-gray-300">
+                                        <Sparkles className="w-4 h-4 text-pink-400 mt-0.5 flex-shrink-0" />
+                                        <span>{feature}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    <div className="flex gap-3 mt-6">
+                        {project.links?.live && (
+                            <button
+                                onClick={() => window.open(project.links.live, "_blank")}
+                                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition-opacity"
+                            >
+                                Live Demo
+                            </button>
+                        )}
+                        {project.links?.github && (
+                            <button
+                                onClick={() => window.open(project.links.github, "_blank")}
+                                className="flex-1 bg-gray-700 text-white py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors"
+                            >
+                                GitHub
+                            </button>
+                        )}
+                    </div>
+                </div>
+            </motion.div>
+        </motion.div>
+    );
+};
+
+export default ProjectModal

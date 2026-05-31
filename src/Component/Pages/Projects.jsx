@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, Users, Code2, Sparkles, Rocket, Layers, Briefcase, ChevronDown, Filter, X } from "lucide-react";
-import projectsDataFromJson from "../../../public/projectsData.json";
 import AnimatedName from "../AnimatedName";
 import ProjectModal from "./Modal/ProjectModal";
 
@@ -11,22 +10,72 @@ const Projects = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [projectsData, setProjectsData] = useState([]);
+  const [loading, setLoading] = useState(true);
   const modalRef = useRef(null);
-  const projectsData = projectsDataFromJson.projectsData || projectsDataFromJson;
 
-  const categories = [
-    "All",
-    ...new Set(projectsData.map((project) => project.category))
-  ];
+  // Header icons animation - hooks আগেই declare করুন
+  const headerIcons = [<Code2 />, <Sparkles />, <Rocket />, <Layers />, <Briefcase />];
+  const [currentIconIndex, setCurrentIconIndex] = useState(0);
 
-  // Filter projects based on category only
-  const filteredProjects = projectsData.filter((project) => {
-    const matchesCategory = selectedCategory === "All" || project.category === selectedCategory;
-    return matchesCategory;
-  });
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch('/projectsData.json');
+        
+        if (!response.ok) {
+          throw new Error(`Failed to fetch: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log("Fetched data:", data);
+        
+        const projects = data.projectsData || data;
+        setProjectsData(projects);
+        
+      } catch (err) {
+        console.error("Error fetching projects:", err);
+        setProjectsData([]);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const displayedProjects = filteredProjects.slice(0, visibleCount);
-  const hasMoreProjects = visibleCount < filteredProjects.length;
+    fetchProjects();
+  }, []);
+
+  // Header animation interval
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIconIndex((prev) => (prev + 1) % headerIcons.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [headerIcons.length]);
+
+  // Body scroll cleanup
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, []);
+
+  // Callbacks
+  const openModal = useCallback((project) => {
+    if (project && !isModalOpen) {
+      setSelectedProject(project);
+      setIsModalOpen(true);
+      document.body.style.overflow = 'hidden';
+    }
+  }, [isModalOpen]);
+
+  const closeModal = useCallback(() => {
+    setIsModalOpen(false);
+    setTimeout(() => {
+      setSelectedProject(null);
+    }, 300);
+    document.body.style.overflow = 'auto';
+  }, []);
 
   const handleSeeMore = () => {
     if (hasMoreProjects) {
@@ -45,42 +94,32 @@ const Projects = () => {
     setIsFilterOpen(false);
   };
 
-  // Function to open modal - FIXED
-  const openModal = useCallback((project) => {
-    if (project && !isModalOpen) {
-      setSelectedProject(project);
-      setIsModalOpen(true);
-      document.body.style.overflow = 'hidden';
-    }
-  }, [isModalOpen]);
+  // Computed values - loading check এর পর calculate করুন
+  let categories = ["All"];
+  let filteredProjects = [];
+  let hasMoreProjects = false;
+  let displayedProjects = [];
 
-  // Function to close modal - FIXED
-  const closeModal = useCallback(() => {
-    setIsModalOpen(false);
-    // Clear selectedProject after animation completes
-    setTimeout(() => {
-      setSelectedProject(null);
-    }, 300);
-    document.body.style.overflow = 'auto';
-  }, []);
+  if (!loading) {
+    categories = ["All", ...new Set(projectsData.map((project) => project.category))];
+    filteredProjects = projectsData.filter((project) => {
+      return selectedCategory === "All" || project.category === selectedCategory;
+    });
+    displayedProjects = filteredProjects.slice(0, visibleCount);
+    hasMoreProjects = visibleCount < filteredProjects.length;
+  }
 
-  // Clean up on component unmount
-  useEffect(() => {
-    return () => {
-      document.body.style.overflow = 'auto';
-    };
-  }, []);
-
-  // Attractive animated icons for header
-  const headerIcons = [<Code2 />, <Sparkles />, <Rocket />, <Layers />, <Briefcase />];
-  const [currentIconIndex, setCurrentIconIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIconIndex((prev) => (prev + 1) % headerIcons.length);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
+  // Loading State - এখন এখানে return করা safe
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-900 text-white w-full font-inter pt-16 md:pt-20 pb-16 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-400">Loading amazing projects...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-900 text-white w-full font-inter pt-16 md:pt-20 pb-16">
@@ -114,7 +153,7 @@ const Projects = () => {
           </p>
         </motion.div>
 
-        {/* Filter Bar - Simplified */}
+        {/* Filter Bar */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -122,7 +161,6 @@ const Projects = () => {
           className="mb-8"
         >
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-            {/* Mobile Filter Button */}
             <button
               onClick={() => setIsFilterOpen(!isFilterOpen)}
               className="sm:hidden w-full flex items-center justify-center gap-2 px-4 py-2 bg-gray-800 rounded-lg border border-gray-700"
@@ -132,7 +170,6 @@ const Projects = () => {
               <ChevronDown className={`w-4 h-4 transition-transform ${isFilterOpen ? 'rotate-180' : ''}`} />
             </button>
 
-            {/* Category Filters - Desktop */}
             <div className="hidden sm:flex flex-wrap justify-center gap-2 w-full">
               {categories.map((cat, i) => (
                 <motion.button
@@ -143,10 +180,11 @@ const Projects = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${selectedCategory === cat
-                    ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/30"
-                    : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
-                    }`}
+                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${
+                    selectedCategory === cat
+                      ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/30"
+                      : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
+                  }`}
                 >
                   {cat}
                 </motion.button>
@@ -154,7 +192,6 @@ const Projects = () => {
             </div>
           </div>
 
-          {/* Mobile Category Filters */}
           <div className="sm:hidden">
             <AnimatePresence>
               {isFilterOpen && (
@@ -170,10 +207,11 @@ const Projects = () => {
                       <button
                         key={cat}
                         onClick={() => handleCategoryChange(cat)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${selectedCategory === cat
-                          ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white"
-                          : "bg-gray-800 text-gray-400"
-                          }`}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                          selectedCategory === cat
+                            ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white"
+                            : "bg-gray-800 text-gray-400"
+                        }`}
                       >
                         {cat}
                       </button>
@@ -184,94 +222,101 @@ const Projects = () => {
             </AnimatePresence>
           </div>
         </motion.div>
+
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayedProjects.map((project, idx) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.05, duration: 0.3 }}
-              whileHover={{ y: -8 }}
-              className="group relative h-full"
-            >
-              <div 
-                className="relative bg-gray-800/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 h-full flex flex-col border border-gray-700/50 hover:border-pink-500/30 cursor-pointer"
-                onClick={() => openModal(project)}
+        {displayedProjects.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {displayedProjects.map((project, idx) => (
+              <motion.div
+                key={project.title}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.05, duration: 0.3 }}
+                whileHover={{ y: -8 }}
+                className="group relative h-full"
               >
-                {/* Animated Side Bar */}
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-pink-500 via-purple-500 to-blue-500 group-hover:w-1.5 transition-all duration-300 z-20"></div>
+                <div 
+                  className="relative bg-gray-800/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 h-full flex flex-col border border-gray-700/50 hover:border-pink-500/30 cursor-pointer"
+                  onClick={() => openModal(project)}
+                >
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-pink-500 via-purple-500 to-blue-500 group-hover:w-1.5 transition-all duration-300 z-20"></div>
 
-                {/* Image Section */}
-                <div className="relative pt-4 px-4 flex-shrink-0">
-                  <div className="relative w-full h-40 rounded-lg overflow-hidden shadow-lg">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
-                  </div>
-                </div>
-
-                {/* Content Section */}
-                <div className="p-4 flex flex-col flex-grow">
-                  <div className="flex items-start justify-between mb-2">
-                    <h3 className="text-lg font-bold text-white group-hover:text-pink-400 transition-colors line-clamp-1">
-                      {project.title}
-                    </h3>
-                    <div className="px-2 py-0.5 bg-gradient-to-r from-pink-500/20 to-purple-600/20 rounded-lg border border-pink-500/30">
-                      <span className="text-xs font-bold text-pink-400">{project.category}</span>
+                  <div className="relative pt-4 px-4 flex-shrink-0">
+                    <div className="relative w-full h-40 rounded-lg overflow-hidden shadow-lg">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.target.src = 'https://via.placeholder.com/400x200?text=Image+Not+Found';
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
                     </div>
                   </div>
 
-                  <p className="text-gray-400 mb-3 line-clamp-2 text-sm">
-                    {project.description}
-                  </p>
+                  <div className="p-4 flex flex-col flex-grow">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-lg font-bold text-white group-hover:text-pink-400 transition-colors line-clamp-1">
+                        {project.title}
+                      </h3>
+                      <div className="px-2 py-0.5 bg-gradient-to-r from-pink-500/20 to-purple-600/20 rounded-lg border border-pink-500/30">
+                        <span className="text-xs font-bold text-pink-400">{project.category}</span>
+                      </div>
+                    </div>
 
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-1 mb-3">
-                    {project.technologies.slice(0, 3).map((tech, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded text-xs bg-gray-700 text-gray-300">
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 3 && (
-                      <span className="px-2 py-0.5 rounded text-xs bg-pink-500/20 text-pink-400">
-                        +{project.technologies.length - 3}
-                      </span>
-                    )}
-                  </div>
+                    <p className="text-gray-400 mb-3 line-clamp-2 text-sm">
+                      {project.description}
+                    </p>
 
-                  {/* Action Buttons - FIXED: Removed nested div onClick */}
-                  <div className="flex gap-2 mt-auto pt-2">
-                    {project.links?.live && (
+                    <div className="flex flex-wrap gap-1 mb-3">
+                      {project.technologies?.slice(0, 3).map((tech, i) => (
+                        <span key={i} className="px-2 py-0.5 rounded text-xs bg-gray-700 text-gray-300">
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies?.length > 3 && (
+                        <span className="px-2 py-0.5 rounded text-xs bg-pink-500/20 text-pink-400">
+                          +{project.technologies.length - 3}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex gap-2 mt-auto pt-2">
+                      {project.links?.live && project.links.live !== "" && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            window.open(project.links.live, "_blank");
+                          }}
+                          className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-1.5 rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity"
+                        >
+                          Live Demo
+                        </button>
+                      )}
                       <button
                         onClick={(e) => {
-                          e.stopPropagation(); // Prevent modal from opening
-                          window.open(project.links.live, "_blank");
+                          e.stopPropagation();
+                          openModal(project);
                         }}
-                        className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-1.5 rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity"
+                        className="flex-1 bg-gray-700 text-white py-1.5 rounded-lg text-sm font-semibold hover:bg-gray-600 transition-colors"
                       >
-                        Live Demo
+                        Details
                       </button>
-                    )}
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation(); // Prevent modal from opening
-                        openModal(project);
-                      }}
-                      className="flex-1 bg-gray-700 text-white py-1.5 rounded-lg text-sm font-semibold hover:bg-gray-600 transition-colors"
-                    >
-                      Details
-                    </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16">
+            <Code2 className="w-16 h-16 text-gray-600 mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-gray-400 mb-2">No projects found</h3>
+            <p className="text-gray-500">Try adjusting your filter criteria</p>
+          </div>
+        )}
 
         {/* Load More / Show Less Button */}
         {filteredProjects.length > 6 && (
@@ -303,19 +348,6 @@ const Projects = () => {
           </motion.div>
         )}
 
-        {/* No Results Found */}
-        {filteredProjects.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-16"
-          >
-            <Code2 className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-400 mb-2">No projects found</h3>
-            <p className="text-gray-500">Try adjusting your filter criteria</p>
-          </motion.div>
-        )}
-
         {/* CTA Section */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -336,7 +368,7 @@ const Projects = () => {
         </motion.div>
       </div>
 
-      {/* Project Modal - FIXED: Simplified key and conditions */}
+      {/* Project Modal */}
       <AnimatePresence mode="wait">
         {isModalOpen && selectedProject && (
           <ProjectModal

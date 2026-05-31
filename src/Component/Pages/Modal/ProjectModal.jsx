@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, Users, Code2, Sparkles, Rocket, Layers, Briefcase, ChevronDown, Filter, X } from "lucide-react";
+import { Calendar, Users, Code2, Sparkles, Rocket, Layers, Briefcase, ChevronDown, Filter, X, ExternalLink, Github } from "lucide-react";
 
-// Modal for project details - Fixed with proper cleanup
+// Modal for project details - Fixed with proper cleanup and link handling
 const ProjectModal = ({ project, onClose, isOpen }) => {
     useEffect(() => {
         const handleEscKey = (e) => {
@@ -10,13 +10,42 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                 onClose();
             }
         };
-        window.addEventListener('keydown', handleEscKey);
+        
+        // Prevent body scroll when modal is open
+        if (isOpen) {
+            document.body.style.overflow = 'hidden';
+            window.addEventListener('keydown', handleEscKey);
+        }
+        
         return () => {
+            document.body.style.overflow = 'unset';
             window.removeEventListener('keydown', handleEscKey);
         };
     }, [onClose, isOpen]);
 
     if (!project) return null;
+
+    // Debug: Log project data to console
+    console.log("Modal received project:", project);
+    console.log("Project links:", project.links);
+
+    const handleLiveClick = () => {
+        if (project.links?.live && project.links.live !== "#" && project.links.live !== "") {
+            console.log("Opening live URL:", project.links.live);
+            window.open(project.links.live, "_blank", "noopener,noreferrer");
+        } else {
+            console.warn("No valid live link available");
+        }
+    };
+
+    const handleGithubClick = () => {
+        if (project.links?.github && project.links.github !== "#" && project.links.github !== "") {
+            console.log("Opening GitHub URL:", project.links.github);
+            window.open(project.links.github, "_blank", "noopener,noreferrer");
+        } else {
+            console.warn("No valid GitHub link available");
+        }
+    };
 
     return (
         <motion.div
@@ -44,20 +73,23 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                     <X className="w-5 h-5" />
                 </button>
 
-                <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-64 object-cover rounded-t-2xl"
-                    onError={(e) => {
-                        e.target.src = '/fallback-image.jpg';
-                    }}
-                />
+                {project.image && (
+                    <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-64 object-cover rounded-t-2xl"
+                        onError={(e) => {
+                            console.error("Image failed to load:", project.image);
+                            e.target.src = 'https://via.placeholder.com/800x400?text=Project+Image';
+                        }}
+                    />
+                )}
 
                 <div className="p-6">
                     <h2 className="text-2xl font-bold text-pink-400 mb-2">{project.title}</h2>
                     <div className="flex flex-wrap gap-2 mb-4">
                         <span className="px-2 py-1 bg-pink-500/20 rounded-full text-xs text-pink-400">{project.category}</span>
-                        <span className="px-2 py-1 bg-green-500/20 rounded-full text-xs text-green-400">{project.status}</span>
+                        <span className="px-2 py-1 bg-green-500/20 rounded-full text-xs text-green-400">{project.status || "Completed"}</span>
                     </div>
 
                     <p className="text-gray-300 mb-4 leading-relaxed">{project.description}</p>
@@ -70,21 +102,23 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                             </div>
                             <div className="flex items-center gap-2 text-gray-400">
                                 <Users className="w-4 h-4 text-purple-400" />
-                                <span className="text-sm">{project.team}</span>
+                                <span className="text-sm">{project.team || "Individual"}</span>
                             </div>
                         </div>
                     )}
 
-                    <div className="mb-4">
-                        <h3 className="font-semibold text-white mb-2">Technologies</h3>
-                        <div className="flex flex-wrap gap-2">
-                            {project.technologies.map((tech, i) => (
-                                <span key={i} className="px-2 py-1 bg-gray-700 rounded-lg text-xs text-gray-300">
-                                    {tech}
-                                </span>
-                            ))}
+                    {project.technologies && project.technologies.length > 0 && (
+                        <div className="mb-4">
+                            <h3 className="font-semibold text-white mb-2">Technologies</h3>
+                            <div className="flex flex-wrap gap-2">
+                                {project.technologies.map((tech, i) => (
+                                    <span key={i} className="px-2 py-1 bg-gray-700 rounded-lg text-xs text-gray-300">
+                                        {tech}
+                                    </span>
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
 
                     {project.features && project.features.length > 0 && (
                         <div className="mb-4">
@@ -100,21 +134,41 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                         </div>
                     )}
 
+                    {/* Button Section - Fixed with better debugging */}
                     <div className="flex gap-3 mt-6">
-                        {project.links?.live && (
+                        {project.links?.live && project.links.live !== "#" && project.links.live !== "" ? (
                             <button
-                                onClick={() => window.open(project.links.live, "_blank")}
-                                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition-opacity"
+                                onClick={handleLiveClick}
+                                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
                             >
+                                <ExternalLink className="w-4 h-4" />
                                 Live Demo
                             </button>
-                        )}
-                        {project.links?.github && (
+                        ) : (
                             <button
-                                onClick={() => window.open(project.links.github, "_blank")}
-                                className="flex-1 bg-gray-700 text-white py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors"
+                                disabled
+                                className="flex-1 bg-gray-700 text-gray-500 py-2 rounded-lg font-semibold cursor-not-allowed flex items-center justify-center gap-2"
                             >
+                                <ExternalLink className="w-4 h-4" />
+                                No Live Demo
+                            </button>
+                        )}
+                        
+                        {project.links?.github && project.links.github !== "#" && project.links.github !== "" ? (
+                            <button
+                                onClick={handleGithubClick}
+                                className="flex-1 bg-gray-700 text-white py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors flex items-center justify-center gap-2"
+                            >
+                                <Github className="w-4 h-4" />
                                 GitHub
+                            </button>
+                        ) : (
+                            <button
+                                disabled
+                                className="flex-1 bg-gray-700 text-gray-500 py-2 rounded-lg font-semibold cursor-not-allowed flex items-center justify-center gap-2"
+                            >
+                                <Github className="w-4 h-4" />
+                                No GitHub
                             </button>
                         )}
                     </div>
@@ -124,4 +178,4 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
     );
 };
 
-export default ProjectModal
+export default ProjectModal;

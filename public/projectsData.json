@@ -193,7 +193,7 @@
                 "Order tracking"
             ],
             "links": {
-                "live": "",
+                "live": null,
                 "github": "https://github.com/Sadman-Sakib748/fashon"
             }
         },
@@ -218,7 +218,7 @@
                 "Admin dashboard"
             ],
             "links": {
-                "live": "",
+                "live": null,
                 "github": "https://github.com/Sadman-Sakib748/viscart-store"
             }
         }

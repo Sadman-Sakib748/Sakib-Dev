@@ -14,7 +14,7 @@ const Projects = () => {
   const [loading, setLoading] = useState(true);
   const modalRef = useRef(null);
 
-  // Header icons animation - hooks আগেই declare করুন
+  // Header icons animation
   const headerIcons = [<Code2 />, <Sparkles />, <Rocket />, <Layers />, <Briefcase />];
   const [currentIconIndex, setCurrentIconIndex] = useState(0);
 
@@ -22,6 +22,7 @@ const Projects = () => {
     const fetchProjects = async () => {
       try {
         setLoading(true);
+        // Fix: Use correct path for public folder
         const response = await fetch('/projectsData.json');
         
         if (!response.ok) {
@@ -77,6 +78,28 @@ const Projects = () => {
     document.body.style.overflow = 'auto';
   }, []);
 
+  // Check if live link is valid
+  const isValidLiveLink = useCallback((liveUrl) => {
+    return liveUrl && liveUrl !== "#" && liveUrl !== "" && liveUrl !== null;
+  }, []);
+
+  // Handle Live Demo Click from card
+  const handleLiveClick = useCallback((e, liveUrl) => {
+    e.stopPropagation();
+    if (isValidLiveLink(liveUrl)) {
+      let url = liveUrl;
+      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+        url = 'https://' + url;
+      }
+      console.log("Opening live URL from card:", url);
+      window.open(url, "_blank", "noopener,noreferrer");
+    } else {
+      console.warn("No valid live link available");
+      alert("Live demo link is not available for this project");
+    }
+  }, [isValidLiveLink]);
+
+  // Handle See More
   const handleSeeMore = () => {
     if (hasMoreProjects) {
       setVisibleCount(prev => Math.min(prev + 6, filteredProjects.length));
@@ -94,7 +117,7 @@ const Projects = () => {
     setIsFilterOpen(false);
   };
 
-  // Computed values - loading check এর পর calculate করুন
+  // Computed values
   let categories = ["All"];
   let filteredProjects = [];
   let hasMoreProjects = false;
@@ -109,7 +132,7 @@ const Projects = () => {
     hasMoreProjects = visibleCount < filteredProjects.length;
   }
 
-  // Loading State - এখন এখানে return করা safe
+  // Loading State
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-900 text-white w-full font-inter pt-16 md:pt-20 pb-16 flex items-center justify-center">
@@ -284,15 +307,19 @@ const Projects = () => {
                     </div>
 
                     <div className="flex gap-2 mt-auto pt-2">
-                      {project.links?.live && project.links.live !== "" && (
+                      {isValidLiveLink(project.links?.live) ? (
                         <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            window.open(project.links.live, "_blank");
-                          }}
+                          onClick={(e) => handleLiveClick(e, project.links.live)}
                           className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-1.5 rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity"
                         >
                           Live Demo
+                        </button>
+                      ) : (
+                        <button
+                          disabled
+                          className="flex-1 bg-gray-700 text-gray-500 py-1.5 rounded-lg text-sm font-semibold cursor-not-allowed"
+                        >
+                          No Live Demo
                         </button>
                       )}
                       <button

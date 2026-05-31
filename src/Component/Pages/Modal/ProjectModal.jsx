@@ -29,21 +29,59 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
     console.log("Modal received project:", project);
     console.log("Project links:", project.links);
 
+    // Check if live link is valid
+    const isValidLiveLink = () => {
+        const liveLink = project.links?.live;
+        return liveLink && liveLink !== "#" && liveLink !== "" && liveLink !== null;
+    };
+
+    // Check if github link is valid
+    const isValidGithubLink = () => {
+        const githubLink = project.links?.github;
+        return githubLink && githubLink !== "#" && githubLink !== "" && githubLink !== null;
+    };
+
     const handleLiveClick = () => {
-        if (project.links?.live && project.links.live !== "#" && project.links.live !== "") {
-            console.log("Opening live URL:", project.links.live);
-            window.open(project.links.live, "_blank", "noopener,noreferrer");
-        } else {
-            console.warn("No valid live link available");
+        try {
+            let liveUrl = project.links?.live;
+            
+            if (isValidLiveLink()) {
+                // Ensure URL has proper protocol
+                if (!liveUrl.startsWith('http://') && !liveUrl.startsWith('https://')) {
+                    liveUrl = 'https://' + liveUrl;
+                }
+                
+                console.log("Opening live URL:", liveUrl);
+                window.open(liveUrl, "_blank", "noopener,noreferrer");
+            } else {
+                console.warn("No valid live link available");
+                alert("Live demo link is not available for this project");
+            }
+        } catch (error) {
+            console.error("Error opening live link:", error);
+            alert("Unable to open live demo link");
         }
     };
 
     const handleGithubClick = () => {
-        if (project.links?.github && project.links.github !== "#" && project.links.github !== "") {
-            console.log("Opening GitHub URL:", project.links.github);
-            window.open(project.links.github, "_blank", "noopener,noreferrer");
-        } else {
-            console.warn("No valid GitHub link available");
+        try {
+            let githubUrl = project.links?.github;
+            
+            if (isValidGithubLink()) {
+                // Ensure URL has proper protocol
+                if (!githubUrl.startsWith('http://') && !githubUrl.startsWith('https://')) {
+                    githubUrl = 'https://' + githubUrl;
+                }
+                
+                console.log("Opening GitHub URL:", githubUrl);
+                window.open(githubUrl, "_blank", "noopener,noreferrer");
+            } else {
+                console.warn("No valid GitHub link available");
+                alert("GitHub link is not available for this project");
+            }
+        } catch (error) {
+            console.error("Error opening GitHub link:", error);
+            alert("Unable to open GitHub link");
         }
     };
 
@@ -134,9 +172,9 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                         </div>
                     )}
 
-                    {/* Button Section - Fixed with better debugging */}
+                    {/* Button Section - Fixed with better validation */}
                     <div className="flex gap-3 mt-6">
-                        {project.links?.live && project.links.live !== "#" && project.links.live !== "" ? (
+                        {isValidLiveLink() ? (
                             <button
                                 onClick={handleLiveClick}
                                 className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
@@ -154,7 +192,7 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                             </button>
                         )}
                         
-                        {project.links?.github && project.links.github !== "#" && project.links.github !== "" ? (
+                        {isValidGithubLink() ? (
                             <button
                                 onClick={handleGithubClick}
                                 className="flex-1 bg-gray-700 text-white py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors flex items-center justify-center gap-2"

@@ -16,9 +16,8 @@ const HeroSection = ({ isLoading }) => {
 
   return (
     <motion.section
-      className={`min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] w-full flex items-center justify-center transition-opacity duration-700 ${
-        isLoading ? "opacity-0 pointer-events-none select-none" : "opacity-100"
-      }`}
+      className={`min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] w-full flex items-center justify-center transition-opacity duration-700 ${isLoading ? "opacity-0 pointer-events-none select-none" : "opacity-100"
+        }`}
     >
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 xl:gap-16 2xl:gap-20 3xl:gap-24 4xl:gap-28 items-center w-full">
@@ -95,19 +94,22 @@ const HeroSection = ({ isLoading }) => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: isLoading ? 0 : 1, y: isLoading ? 30 : 0 }}
               transition={{ delay: 1.1, duration: 0.8 }}
-              className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3 md:space-x-4 lg:space-x-5"
+              className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 md:space-x-3"
             >
+              {/* DOWNLOAD BUTTON */}
               <a
                 href="https://drive.google.com/file/d/1jA7bqWROomE-8aXCsXR0--q3Wbl51WWk/view?usp=sharing"
                 download
-                className="font-space bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 sm:px-6 sm:py-2.5 lg:px-8 lg:py-3 xl:px-10 xl:py-4 2xl:px-12 2xl:py-5 rounded-lg font-semibold flex items-center justify-center space-x-2 group transition-all duration-300 text-xs sm:text-sm lg:text-base xl:text-lg 2xl:text-xl"
+                className="font-space bg-pink-500 hover:bg-pink-600 text-white px-3 py-2 sm:px-4 sm:py-2 lg:px-5 lg:py-2.5 rounded-md font-medium flex items-center justify-center space-x-2 group transition-all duration-300 text-xs sm:text-sm lg:text-base"
               >
-                <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7 group-hover:animate-bounce" />
-                <span>Download Resume</span>
+                <Download className="w-3 h-3 sm:w-4 sm:h-4 lg:w-5 lg:h-5 group-hover:animate-bounce" />
+                <span>Resume</span>
               </a>
+
+              {/* PROJECTS BUTTON */}
               <Link to="/projects">
-                <button className="font-space border border-pink-400 text-pink-400 hover:bg-pink-400 hover:text-white px-4 py-2 sm:px-6 sm:py-2.5 lg:px-8 lg:py-3 xl:px-10 xl:py-4 2xl:px-12 2xl:py-5 rounded-lg font-semibold bg-transparent transition-all duration-300 text-xs sm:text-sm lg:text-base xl:text-lg 2xl:text-xl w-full sm:w-auto text-center">
-                  View Projects
+                <button className="font-space border border-pink-400 text-pink-400 hover:bg-pink-400 hover:text-white px-3 py-2 sm:px-4 sm:py-2 lg:px-5 lg:py-2.5 rounded-md font-medium bg-transparent transition-all duration-300 text-xs sm:text-sm lg:text-base w-full sm:w-auto text-center">
+                  Projects
                 </button>
               </Link>
             </motion.div>

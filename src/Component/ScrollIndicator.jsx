@@ -1,10 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { Link } from "react-router";
 
 const ScrollIndicator = ({ isLoading }) => {
   if (isLoading) return null;
-  
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -15,10 +16,12 @@ const ScrollIndicator = ({ isLoading }) => {
       <motion.div
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className="flex flex-col items-center space-y-2 text-gray-400"
+        className="flex flex-col items-center space-y-1 mt-2  text-gray-400"
       >
-        <span className="text-sm">Scroll to explore</span>
-        <ArrowDown className="w-5 h-5" />
+        <Link to={'/projects'} className="flex flex-col items-center">
+          <span className="text-sm">Scroll to explore</span>
+          <ArrowDown className="w-5 h-5 mt-1" />
+        </Link>
       </motion.div>
     </motion.div>
   );

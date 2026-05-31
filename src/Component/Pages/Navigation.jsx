@@ -2,6 +2,9 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router";
+import LoadingScreen from "../LoadingScreen";
+import HomeNavAnimate from "../HomeNavAnimate";
+import NavAnimate from "../NavAnimate";
 
 const navItems = [
     { name: "Home", to: "/" },
@@ -14,15 +17,14 @@ const navItems = [
 const Navigation = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
     const location = useLocation();
     const currentPath = location.pathname;
 
-    // Close mobile menu when route changes
     useEffect(() => {
         setIsOpen(false);
     }, [location]);
 
-    // Add scroll effect for navbar
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 10);
@@ -31,20 +33,41 @@ const Navigation = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setIsLoading(false);
+        }, 1500);
+        return () => clearTimeout(timer);
+    }, []);
+
+    if (isLoading) {
+        return <LoadingScreen />;
+    }
+
     return (
         <motion.nav
             initial={{ y: -80, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className={`fixed top-0 left-0 right-0 z-50 ${scrolled ? "bg-gray-900/95 border-b border-gray-800" : "bg-gray-900/80"} backdrop-blur-md transition-all duration-300 text-gray-200 font-poppins`}
+            className={`fixed top-0 left-0 right-0 z-50  ${scrolled
+                ? "bg-gray-900/95 border-b border-gray-800"
+                : "bg-gray-900/80"
+                } backdrop-blur-md transition-all duration-300 text-gray-200 font-poppins`}
         >
             <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 3xl:px-24 4xl:px-32 py-3 flex items-center justify-between">
-                <motion.div 
-                    whileHover={{ scale: 1.05 }} 
+
+                {/* LOGO */}
+                <motion.div
+                    whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="text-xl font-bold font-space"
+                    className="text-xl font-extrabold font-space"
                 >
-                    <Link to="/" className="block px-2 py-1">{`<Sakib />`}</Link>
+                    <Link
+                        to="/"
+                        className="block px-6 py-3 text-bold cursor-pointer"
+                    >
+                        <HomeNavAnimate text="<Sakib />" />
+                    </Link>
                 </motion.div>
 
                 {/* Desktop Navigation */}
@@ -62,16 +85,21 @@ const Navigation = () => {
                                 <Link
                                     to={item.to}
                                     className={`relative px-3 py-2 text-sm lg:text-base xl:text-lg transition-colors font-medium ${active
-                                            ? "text-pink-400"
-                                            : "hover:text-pink-400 text-gray-300"
+                                        ? "text-pink-400"
+                                        : "hover:text-pink-400 text-gray-300"
                                         }`}
                                 >
-                                    {item.name}
+                                    <NavAnimate text={item.name} />
+
                                     {active && (
                                         <motion.span
                                             layoutId="activeTab"
                                             className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4/5 h-0.5 bg-pink-400 rounded-full"
-                                            transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                                            transition={{
+                                                type: "spring",
+                                                stiffness: 500,
+                                                damping: 30,
+                                            }}
                                         />
                                     )}
                                 </Link>
@@ -114,22 +142,23 @@ const Navigation = () => {
                                         key={item.name}
                                         initial={{ x: -20, opacity: 0 }}
                                         animate={{ x: 0, opacity: 1 }}
-                                        transition={{ 
+                                        transition={{
                                             delay: 0.05 + index * 0.05,
                                             type: "spring",
                                             stiffness: 300,
-                                            damping: 20
+                                            damping: 20,
                                         }}
                                     >
                                         <Link
                                             to={item.to}
                                             onClick={() => setIsOpen(false)}
                                             className={`block px-4 py-3 rounded-md text-base transition-colors font-medium ${active
-                                                    ? "text-pink-400 bg-gray-700/50"
-                                                    : "text-gray-300 hover:text-pink-400 hover:bg-gray-700/30"
+                                                ? "text-pink-400 bg-gray-700/50"
+                                                : "text-gray-300 hover:text-pink-400 hover:bg-gray-700/30"
                                                 }`}
                                         >
                                             {item.name}
+
                                             {active && (
                                                 <motion.span
                                                     layoutId="mobileActiveTab"

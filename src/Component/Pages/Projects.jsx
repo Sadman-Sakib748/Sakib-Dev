@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, Users, Code2, Sparkles, Rocket, Layers, Briefcase, ChevronDown, Filter, X } from "lucide-react";
 import AnimatedName from "../AnimatedName";
 import ProjectModal from "./Modal/ProjectModal";
+import LoadingScreen from "../LoadingScreen";
 
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -161,12 +162,7 @@ const Projects = () => {
   // Loading State
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 text-white w-full font-inter pt-16 md:pt-20 pb-16 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading amazing projects...</p>
-        </div>
-      </div>
+      <LoadingScreen />
     );
   }
 
@@ -178,12 +174,12 @@ const Projects = () => {
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12 md:mb-16"
+          className="text-center mb-8 md:mb-12"
         >
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-2xl mb-4"
+            className="inline-flex items-center justify-center w-6 h-6 sm:w-12 sm:h-12 bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-2xl mb-6"
           >
             <motion.div
               key={currentIconIndex}
@@ -230,8 +226,8 @@ const Projects = () => {
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleCategoryChange(cat)}
                   className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${selectedCategory === cat
-                      ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/30"
-                      : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
+                    ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/30"
+                    : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
                     }`}
                 >
                   {cat}
@@ -256,8 +252,8 @@ const Projects = () => {
                         key={cat}
                         onClick={() => handleCategoryChange(cat)}
                         className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${selectedCategory === cat
-                            ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white"
-                            : "bg-gray-800 text-gray-400"
+                          ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white"
+                          : "bg-gray-800 text-gray-400"
                           }`}
                       >
                         {cat}

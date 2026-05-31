@@ -30,32 +30,12 @@ const ServicesSection = ({ isLoading }) => {
     },
     {
       title: "Full Stack Development",
-      description: "Complete end-to-end web application development using MERN, MEAN, PERN stacks",
+      description: "Complete end-to-end web application development using MERN, stacks",
       icon: <Layers className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-9 xl:h-9" />,
       link: "/projects",
       color: "from-purple-500 to-pink-500",
     },
-    {
-      title: "API Development & Integration",
-      description: "Designing RESTful APIs and integrating third-party services for seamless functionality",
-      icon: <Globe className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-9 xl:h-9" />,
-      link: "/experience",
-      color: "from-orange-500 to-red-500",
-    },
-    {
-      title: "Database Management",
-      description: "Efficient database design and management with MongoDB, PostgreSQL, and MySQL",
-      icon: <Database className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-9 xl:h-9" />,
-      link: "/education",
-      color: "from-yellow-500 to-amber-500",
-    },
-    {
-      title: "Performance Optimization",
-      description: "Improving website speed, SEO, and performance for better user experience",
-      icon: <Zap className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-9 xl:h-9" />,
-      link: "/projects",
-      color: "from-sky-500 to-blue-500",
-    },
+
   ];
 
   // Animation variants
@@ -134,9 +114,12 @@ const ServicesSection = ({ isLoading }) => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-2 sm:mb-3 md:mb-4 font-poppins"
+            className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold mb-2 sm:mb-3 md:mb-4 font-poppins"
           >
-            <AnimatedName text="My Web Development Services" />
+            <AnimatedName
+              text="My Web Development Services"
+              className="text-base md:text-lg lg:text-xl"
+            />
           </motion.h2>
           <motion.p
             variants={subtitleVariants}

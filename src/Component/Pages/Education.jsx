@@ -68,11 +68,11 @@ const Education = () => {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-2xl mb-4"
+            className="inline-flex items-center justify-center w-6 h-6 sm:w-12 sm:h-12 bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-2xl mb-4"
           >
-            <GraduationCap className="w-8 h-8 sm:w-10 sm:h-10 text-pink-400" />
+            <GraduationCap className="w-4 h-4 sm:w-6 sm:h-6 text-pink-400" />
           </motion.div>
-          <AnimatedName text="Experience" />
+          <AnimatedName text="Education" />
 
           <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto font-inter">
             My academic journey and continuous learning path in technology and computer science.

@@ -24,17 +24,17 @@ const Projects = () => {
         setLoading(true);
         // Fix: Use correct path for public folder
         const response = await fetch('/projectsData.json');
-        
+
         if (!response.ok) {
           throw new Error(`Failed to fetch: ${response.status}`);
         }
-        
+
         const data = await response.json();
         console.log("Fetched data:", data);
-        
+
         const projects = data.projectsData || data;
         setProjectsData(projects);
-        
+
       } catch (err) {
         console.error("Error fetching projects:", err);
         setProjectsData([]);
@@ -83,18 +83,44 @@ const Projects = () => {
     return liveUrl && liveUrl !== "#" && liveUrl !== "" && liveUrl !== null;
   }, []);
 
-  // Handle Live Demo Click from card
-  const handleLiveClick = useCallback((e, liveUrl) => {
+  // Projects.js - handleLiveClick ফাংশন আপডেট করুন
+  const handleLiveClick = useCallback(async (e, liveUrl) => {
     e.stopPropagation();
+    e.preventDefault();
+
     if (isValidLiveLink(liveUrl)) {
       let url = liveUrl;
       if (!url.startsWith('http://') && !url.startsWith('https://')) {
         url = 'https://' + url;
       }
+
       console.log("Opening live URL from card:", url);
-      window.open(url, "_blank", "noopener,noreferrer");
+
+      // Try multiple methods to open link
+      try {
+        // Method 1: Direct window.open
+        let newWindow = window.open(url, '_blank');
+
+        // If blocked, try alternative
+        if (!newWindow) {
+          console.warn("Popup blocked, trying anchor method");
+          const anchor = document.createElement('a');
+          anchor.href = url;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          document.body.appendChild(anchor);
+          anchor.click();
+          document.body.removeChild(anchor);
+        }
+      } catch (error) {
+        console.error("Error opening link:", error);
+        // Last resort: show alert with link
+        if (window.confirm(`Link was blocked. Do you want to copy the URL?\n\n${url}`)) {
+          navigator.clipboard.writeText(url);
+          alert("URL copied to clipboard!");
+        }
+      }
     } else {
-      console.warn("No valid live link available");
       alert("Live demo link is not available for this project");
     }
   }, [isValidLiveLink]);
@@ -203,11 +229,10 @@ const Projects = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${
-                    selectedCategory === cat
+                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${selectedCategory === cat
                       ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/30"
                       : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
-                  }`}
+                    }`}
                 >
                   {cat}
                 </motion.button>
@@ -230,11 +255,10 @@ const Projects = () => {
                       <button
                         key={cat}
                         onClick={() => handleCategoryChange(cat)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                          selectedCategory === cat
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${selectedCategory === cat
                             ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white"
                             : "bg-gray-800 text-gray-400"
-                        }`}
+                          }`}
                       >
                         {cat}
                       </button>
@@ -258,7 +282,7 @@ const Projects = () => {
                 whileHover={{ y: -8 }}
                 className="group relative h-full"
               >
-                <div 
+                <div
                   className="relative bg-gray-800/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 h-full flex flex-col border border-gray-700/50 hover:border-pink-500/30 cursor-pointer"
                   onClick={() => openModal(project)}
                 >

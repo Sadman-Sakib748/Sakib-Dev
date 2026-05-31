@@ -1,8 +1,8 @@
+// ProjectModal.js - সম্পূর্ণ আপডেটেড ভার্সন
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, Users, Code2, Sparkles, Rocket, Layers, Briefcase, ChevronDown, Filter, X, ExternalLink, Github } from "lucide-react";
 
-// Modal for project details - Fixed with proper cleanup and link handling
 const ProjectModal = ({ project, onClose, isOpen }) => {
     useEffect(() => {
         const handleEscKey = (e) => {
@@ -11,7 +11,6 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
             }
         };
         
-        // Prevent body scroll when modal is open
         if (isOpen) {
             document.body.style.overflow = 'hidden';
             window.addEventListener('keydown', handleEscKey);
@@ -25,23 +24,17 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
 
     if (!project) return null;
 
-    // Debug: Log project data to console
-    console.log("Modal received project:", project);
-    console.log("Project links:", project.links);
-
-    // Check if live link is valid
     const isValidLiveLink = () => {
         const liveLink = project.links?.live;
         return liveLink && liveLink !== "#" && liveLink !== "" && liveLink !== null;
     };
 
-    // Check if github link is valid
     const isValidGithubLink = () => {
         const githubLink = project.links?.github;
         return githubLink && githubLink !== "#" && githubLink !== "" && githubLink !== null;
     };
 
-    const handleLiveClick = () => {
+    const handleLiveClick = async () => {
         try {
             let liveUrl = project.links?.live;
             
@@ -52,31 +45,60 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                 }
                 
                 console.log("Opening live URL:", liveUrl);
-                window.open(liveUrl, "_blank", "noopener,noreferrer");
+                
+                // Method 1: Using window.open with different parameters
+                const newWindow = window.open(liveUrl, '_blank', 'noopener,noreferrer');
+                
+                // Check if popup was blocked
+                if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                    console.warn("Popup was blocked. Trying alternative method...");
+                    
+                    // Method 2: Create and click anchor element
+                    const anchor = document.createElement('a');
+                    anchor.href = liveUrl;
+                    anchor.target = '_blank';
+                    anchor.rel = 'noopener noreferrer';
+                    document.body.appendChild(anchor);
+                    anchor.click();
+                    document.body.removeChild(anchor);
+                    
+                    // Method 3: If still not working, show instruction
+                    setTimeout(() => {
+                        alert(`Please allow popups for this site or manually open:\n${liveUrl}`);
+                    }, 100);
+                }
             } else {
-                console.warn("No valid live link available");
                 alert("Live demo link is not available for this project");
             }
         } catch (error) {
             console.error("Error opening live link:", error);
-            alert("Unable to open live demo link");
+            alert("Unable to open live demo link. Please check your popup blocker settings.");
         }
     };
 
-    const handleGithubClick = () => {
+    const handleGithubClick = async () => {
         try {
             let githubUrl = project.links?.github;
             
             if (isValidGithubLink()) {
-                // Ensure URL has proper protocol
                 if (!githubUrl.startsWith('http://') && !githubUrl.startsWith('https://')) {
                     githubUrl = 'https://' + githubUrl;
                 }
                 
                 console.log("Opening GitHub URL:", githubUrl);
-                window.open(githubUrl, "_blank", "noopener,noreferrer");
+                
+                const newWindow = window.open(githubUrl, '_blank', 'noopener,noreferrer');
+                
+                if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                    const anchor = document.createElement('a');
+                    anchor.href = githubUrl;
+                    anchor.target = '_blank';
+                    anchor.rel = 'noopener noreferrer';
+                    document.body.appendChild(anchor);
+                    anchor.click();
+                    document.body.removeChild(anchor);
+                }
             } else {
-                console.warn("No valid GitHub link available");
                 alert("GitHub link is not available for this project");
             }
         } catch (error) {
@@ -93,20 +115,18 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
             transition={{ duration: 0.2 }}
             onClick={onClose}
             className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto"
-            style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
         >
             <motion.div
                 initial={{ scale: 0.9, opacity: 0, y: 20 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                transition={{ type: "spring", damping: 25, stiffness: 300, duration: 0.3 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300 }}
                 onClick={(e) => e.stopPropagation()}
                 className="bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl"
             >
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 z-10 p-2 bg-gray-900/80 rounded-full hover:bg-gray-700 transition-colors backdrop-blur-sm"
-                    aria-label="Close modal"
+                    className="absolute top-4 right-4 z-10 p-2 bg-gray-900/80 rounded-full hover:bg-gray-700 transition-colors"
                 >
                     <X className="w-5 h-5" />
                 </button>
@@ -117,7 +137,6 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                         alt={project.title}
                         className="w-full h-64 object-cover rounded-t-2xl"
                         onError={(e) => {
-                            console.error("Image failed to load:", project.image);
                             e.target.src = 'https://via.placeholder.com/800x400?text=Project+Image';
                         }}
                     />
@@ -131,19 +150,6 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                     </div>
 
                     <p className="text-gray-300 mb-4 leading-relaxed">{project.description}</p>
-
-                    {project.duration && project.duration !== "N/A" && (
-                        <div className="grid grid-cols-2 gap-4 mb-4">
-                            <div className="flex items-center gap-2 text-gray-400">
-                                <Calendar className="w-4 h-4 text-pink-400" />
-                                <span className="text-sm">{project.duration}</span>
-                            </div>
-                            <div className="flex items-center gap-2 text-gray-400">
-                                <Users className="w-4 h-4 text-purple-400" />
-                                <span className="text-sm">{project.team || "Individual"}</span>
-                            </div>
-                        </div>
-                    )}
 
                     {project.technologies && project.technologies.length > 0 && (
                         <div className="mb-4">
@@ -172,7 +178,6 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                         </div>
                     )}
 
-                    {/* Button Section - Fixed with better validation */}
                     <div className="flex gap-3 mt-6">
                         {isValidLiveLink() ? (
                             <button
@@ -209,6 +214,11 @@ const ProjectModal = ({ project, onClose, isOpen }) => {
                                 No GitHub
                             </button>
                         )}
+                    </div>
+                    
+                    {/* Popup Blocker Warning */}
+                    <div className="mt-4 text-xs text-center text-gray-500">
+                        <p>If link doesn't open, please check your popup blocker settings.</p>
                     </div>
                 </div>
             </motion.div>

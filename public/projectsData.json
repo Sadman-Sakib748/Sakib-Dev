@@ -31,7 +31,43 @@
                 "github": "https://github.com/Sadman-Sakib748/e-comarse-client"
             }
         },
-         {
+        {
+            "title": "AI Portfolio ",
+           "description": "A modern AI-powered portfolio project built with Next.js, featuring an immersive 3D interactive UI, animated sections, and intelligent dashboard-style insights. Designed with a focus on smooth user experience, responsive design, and visually engaging performance.",
+            "image": "https://i.ibb.co/84PbRxPq/Screenshot-2025-07-30-185753.jpg",
+            "technologies": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind CSS",
+                "Framer Motion",
+                "GSAP",
+                "Three.js",
+                "Shadcn UI",
+                "Node.js",
+                "Express.js",
+                "MongoDB",
+                "JWT",
+                "Groq SDK"
+            ],
+            "category": "AI Portfolio",
+            "status": "Completed",
+            "features": [
+                "AI-powered dashboard insights",
+                "3D interactive UI experience",
+                "Secure JWT authentication",
+                "Real-time inventory & order system",
+                "Admin analytics dashboard",
+                "Animated modern UI design",
+                "Responsive and optimized performance",
+                "Scalable backend API architecture"
+            ],
+            "links": {
+                "live": "https://ai-portfolio-henna-alpha.vercel.app/",
+                "github": "https://github.com/Sadman-Sakib748/ai-portfolio"
+            }
+        },
+        {
             "title": "HobbyHub",
             "description": "HobbyHub is an interactive community platform built with Next.js where users can discover, create, and manage hobby-based groups. It connects enthusiasts, enables collaboration, and provides a smooth experience for exploring and sharing different hobbies.",
             "image": "https://i.ibb.co.com/fG9Bfhv2/Screenshot-2026-05-31-002834.png",

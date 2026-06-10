@@ -13,32 +13,104 @@ const Projects = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [projectsData, setProjectsData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const modalRef = useRef(null);
+
+  // Fallback data in case JSON fetch fails
+  const FALLBACK_PROJECTS = [
+    {
+      title: "E-Commerce Platform",
+      description: "A full-featured e-commerce platform with payment integration and admin dashboard.",
+      category: "Web Development",
+      image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=400&h=200&fit=crop",
+      technologies: ["React", "Node.js", "MongoDB", "Stripe"],
+      links: {
+        live: "https://example.com",
+        github: "https://github.com/example"
+      }
+    },
+    {
+      title: "Task Management App",
+      description: "Collaborative task management system with real-time updates.",
+      category: "Web App",
+      image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=200&fit=crop",
+      technologies: ["Vue.js", "Firebase", "Tailwind CSS"],
+      links: {
+        live: "#",
+        github: "https://github.com/example"
+      }
+    },
+    {
+      title: "Mobile Chat Application",
+      description: "Real-time messaging app with voice and video call features.",
+      category: "Mobile App",
+      image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=400&h=200&fit=crop",
+      technologies: ["React Native", "Socket.io", "Node.js"],
+      links: {
+        live: "https://example.com",
+        github: "https://github.com/example"
+      }
+    }
+  ];
 
   // Header icons animation
   const headerIcons = [<Code2 />, <Sparkles />, <Rocket />, <Layers />, <Briefcase />];
   const [currentIconIndex, setCurrentIconIndex] = useState(0);
 
+  // Fetch projects data
   useEffect(() => {
     const fetchProjects = async () => {
       try {
         setLoading(true);
-        // Fix: Use correct path for public folder
-        const response = await fetch('/projectsData.json');
+        setError(null);
+        
+        // Try multiple paths
+        let response = await fetch('/projectsData.json');
+        
+        // If not found, try with ./ prefix
+        if (!response.ok) {
+          console.warn('Trying alternative path: ./projectsData.json');
+          response = await fetch('./projectsData.json');
+        }
+        
+        // If still not found, try with public prefix
+        if (!response.ok) {
+          console.warn('Trying alternative path: public/projectsData.json');
+          response = await fetch('/public/projectsData.json');
+        }
 
         if (!response.ok) {
-          throw new Error(`Failed to fetch: ${response.status}`);
+          throw new Error(`Failed to fetch projects data (Status: ${response.status})`);
         }
 
         const data = await response.json();
-        console.log("Fetched data:", data);
-
-        const projects = data.projectsData || data;
+        console.log("✅ Projects data fetched successfully:", data);
+        
+        // Handle different data structures
+        let projects = [];
+        if (data.projectsData && Array.isArray(data.projectsData)) {
+          projects = data.projectsData;
+        } else if (Array.isArray(data)) {
+          projects = data;
+        } else if (data.projects && Array.isArray(data.projects)) {
+          projects = data.projects;
+        } else {
+          throw new Error("Invalid data format: Expected array of projects");
+        }
+        
+        if (projects.length === 0) {
+          console.warn("No projects found in JSON, using fallback data");
+          projects = FALLBACK_PROJECTS;
+        }
+        
         setProjectsData(projects);
-
+        
       } catch (err) {
-        console.error("Error fetching projects:", err);
-        setProjectsData([]);
+        console.error("❌ Error fetching projects:", err);
+        setError(err.message);
+        // Use fallback data when fetch fails
+        console.log("Using fallback projects data");
+        setProjectsData(FALLBACK_PROJECTS);
       } finally {
         setLoading(false);
       }
@@ -84,7 +156,7 @@ const Projects = () => {
     return liveUrl && liveUrl !== "#" && liveUrl !== "" && liveUrl !== null;
   }, []);
 
-  // Projects.js - handleLiveClick ফাংশন আপডেট করুন
+  // Handle live link click
   const handleLiveClick = useCallback(async (e, liveUrl) => {
     e.stopPropagation();
     e.preventDefault();
@@ -97,13 +169,12 @@ const Projects = () => {
 
       console.log("Opening live URL from card:", url);
 
-      // Try multiple methods to open link
       try {
         // Method 1: Direct window.open
-        let newWindow = window.open(url, '_blank');
-
-        // If blocked, try alternative
-        if (!newWindow) {
+        let newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+        
+        // If blocked, try alternative method
+        if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
           console.warn("Popup blocked, trying anchor method");
           const anchor = document.createElement('a');
           anchor.href = url;
@@ -115,14 +186,14 @@ const Projects = () => {
         }
       } catch (error) {
         console.error("Error opening link:", error);
-        // Last resort: show alert with link
-        if (window.confirm(`Link was blocked. Do you want to copy the URL?\n\n${url}`)) {
-          navigator.clipboard.writeText(url);
-          alert("URL copied to clipboard!");
+        // Last resort: copy to clipboard
+        if (window.confirm(`Unable to open link automatically. Do you want to copy the URL?\n\n${url}`)) {
+          await navigator.clipboard.writeText(url);
+          alert("✅ URL copied to clipboard!");
         }
       }
     } else {
-      alert("Live demo link is not available for this project");
+      alert("⚠️ Live demo link is not available for this project");
     }
   }, [isValidLiveLink]);
 
@@ -150,7 +221,7 @@ const Projects = () => {
   let hasMoreProjects = false;
   let displayedProjects = [];
 
-  if (!loading) {
+  if (!loading && projectsData.length > 0) {
     categories = ["All", ...new Set(projectsData.map((project) => project.category))];
     filteredProjects = projectsData.filter((project) => {
       return selectedCategory === "All" || project.category === selectedCategory;
@@ -161,14 +232,23 @@ const Projects = () => {
 
   // Loading State
   if (loading) {
-    return (
-      <LoadingScreen />
-    );
+    return <LoadingScreen />;
   }
 
   return (
     <div className="min-h-screen bg-gray-900 text-white w-full font-inter pt-16 md:pt-20 pb-16">
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
+        {/* Error Message (if any) */}
+        {error && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm text-center"
+          >
+            ⚠️ {error} - Showing sample projects instead
+          </motion.div>
+        )}
+
         {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: -50 }}
@@ -225,10 +305,11 @@ const Projects = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${selectedCategory === cat
-                    ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/30"
-                    : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
-                    }`}
+                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${
+                    selectedCategory === cat
+                      ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/30"
+                      : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
+                  }`}
                 >
                   {cat}
                 </motion.button>
@@ -251,10 +332,11 @@ const Projects = () => {
                       <button
                         key={cat}
                         onClick={() => handleCategoryChange(cat)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${selectedCategory === cat
-                          ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white"
-                          : "bg-gray-800 text-gray-400"
-                          }`}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                          selectedCategory === cat
+                            ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white"
+                            : "bg-gray-800 text-gray-400"
+                        }`}
                       >
                         {cat}
                       </button>
@@ -271,7 +353,7 @@ const Projects = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayedProjects.map((project, idx) => (
               <motion.div
-                key={project.title}
+                key={project.title + idx}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05, duration: 0.3 }}
@@ -287,7 +369,7 @@ const Projects = () => {
                   <div className="relative pt-4 px-4 flex-shrink-0">
                     <div className="relative w-full h-40 rounded-lg overflow-hidden shadow-lg">
                       <img
-                        src={project.image}
+                        src={project.image || "https://via.placeholder.com/400x200?text=Project+Image"}
                         alt={project.title}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                         loading="lazy"
@@ -304,7 +386,7 @@ const Projects = () => {
                       <h3 className="text-lg font-bold text-white group-hover:text-pink-400 transition-colors line-clamp-1">
                         {project.title}
                       </h3>
-                      <div className="px-2 py-0.5 bg-gradient-to-r from-pink-500/20 to-purple-600/20 rounded-lg border border-pink-500/30">
+                      <div className="px-2 py-0.5 bg-gradient-to-r from-pink-500/20 to-purple-600/20 rounded-lg border border-pink-500/30 flex-shrink-0 ml-2">
                         <span className="text-xs font-bold text-pink-400">{project.category}</span>
                       </div>
                     </div>
@@ -409,7 +491,10 @@ const Projects = () => {
           <p className="text-gray-400 mb-6 max-w-2xl mx-auto">
             I'm always open to discussing new opportunities and exciting projects.
           </p>
-          <button className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-3 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg shadow-pink-500/30">
+          <button 
+            onClick={() => window.location.href = '/contact'}
+            className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-3 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg shadow-pink-500/30"
+          >
             Get In Touch
           </button>
         </motion.div>

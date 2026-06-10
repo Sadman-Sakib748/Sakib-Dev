@@ -34,7 +34,7 @@
         {
             "title": "AI Portfolio ",
            "description": "A modern AI-powered portfolio project built with Next.js, featuring an immersive 3D interactive UI, animated sections, and intelligent dashboard-style insights. Designed with a focus on smooth user experience, responsive design, and visually engaging performance.",
-            "image": "https://i.ibb.co/84PbRxPq/Screenshot-2025-07-30-185753.jpg",
+            "image": "",
             "technologies": [
                 "Next.js",
                 "React",

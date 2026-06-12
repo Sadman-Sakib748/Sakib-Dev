@@ -144,7 +144,7 @@ const HeroSection = ({ isLoading }) => {
                     className="w-full h-full"
                   >
                     <img
-                      src="https://i.ibb.co/N6Kg0tjv/480333197-645221228030124-8691638388967413239-n.jpg"
+                      src="https://i.ibb.co.com/1YP4RL6m/Chat-GPT-Image-Jun-11-2026-04-04-47-PM.png"
                       alt="Sadman Sakib"
                       className="w-full h-full object-cover"
                     />

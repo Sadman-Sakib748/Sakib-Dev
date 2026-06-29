@@ -1,6 +1,40 @@
 {
     "projectsData": [
         {
+            "title": "Event Ticket Management System",
+            "description": "Built a full-stack event management system using Next.js, Express.js, MongoDB, and TypeScript. Implemented JWT authentication, role-based access control, event CRUD operations, ticket booking with QR codes, coupon management, payment handling, and secure REST APIs with Zod validation and security middleware.",
+            "image": "https://i.ibb.co.com/fG9Bfhv2/Screenshot-2026-05-31-002834.png",
+            "technologies": [
+                "Next.js",
+                "TypeScript",
+                "Tailwind CSS",
+                "Express.js",
+                "Node.js",
+                "MongoDB",
+                "Mongoose",
+                "JWT",
+                "Auth.js",
+                "Zod"
+            ],
+            "category": "Full Stack Web Application",
+            "status": "Completed",
+            "features": [
+                "JWT authentication system",
+                "Role-based access control (RBAC)",
+                "Event CRUD operations",
+                "Ticket booking system",
+                "QR code generation for tickets",
+                "Coupon and discount management",
+                "Payment handling system",
+                "Secure REST API with validation",
+                "Admin dashboard functionality"
+            ],
+            "links": {
+                "live": "https://event-ticket-nine.vercel.app/",
+                "github": "https://github.com/Sadman-Sakib748/even-ticket"
+            }
+        },
+        {
             "title": "Daily Price E-Commerce",
             "description": "A full-featured e-commerce web application designed with modern technologies, offering product management, secure authentication, order handling, and analytics dashboard for better user experience.",
             "image": "https://i.ibb.co/84PbRxPq/Screenshot-2025-07-30-185753.jpg",
@@ -33,7 +67,7 @@
         },
         {
             "title": "AI Portfolio ",
-           "description": "A modern AI-powered portfolio project built with Next.js, featuring an immersive 3D interactive UI, animated sections, and intelligent dashboard-style insights. Designed with a focus on smooth user experience, responsive design, and visually engaging performance.",
+            "description": "A modern AI-powered portfolio project built with Next.js, featuring an immersive 3D interactive UI, animated sections, and intelligent dashboard-style insights. Designed with a focus on smooth user experience, responsive design, and visually engaging performance.",
             "image": "",
             "technologies": [
                 "Next.js",
@@ -67,36 +101,7 @@
                 "github": "https://github.com/Sadman-Sakib748/ai-portfolio"
             }
         },
-        {
-            "title": "HobbyHub",
-            "description": "HobbyHub is an interactive community platform built with Next.js where users can discover, create, and manage hobby-based groups. It connects enthusiasts, enables collaboration, and provides a smooth experience for exploring and sharing different hobbies.",
-            "image": "https://i.ibb.co.com/fG9Bfhv2/Screenshot-2026-05-31-002834.png",
-            "technologies": [
-                "Next.js",
-                "Node.js",
-                "Express.js",
-                "MongoDB",
-                "Tailwind CSS",
-                "Firebase Authentication"
-            ],
-            "category": "Web Application",
-            "status": "Completed",
-            "team": "Solo",
-            "features": [
-                "Create and manage hobby groups",
-                "Join and explore community activities",
-                "Secure authentication system",
-                "Protected routes for users",
-                "Responsive and modern UI",
-                "Database integration with MongoDB",
-                "Full CRUD functionality",
-                "Fast performance with Next.js optimization"
-            ],
-            "links": {
-                "live": "https://event-hub-green.vercel.app/",
-                "github": "https://github.com/Sadman-Sakib748/nextJS-Event-Hubby"
-            }
-        },
+       
         {
             "title": "Genesis Carpenter",
             "description": "Genesis Carpenter is a professional business portfolio website that showcases completed works, services, and project details. It features a modern UI, secure authentication system, and a dynamic admin panel for full website management.",
@@ -111,7 +116,7 @@
                 "MongoDB",
                 "Tailwind CSS"
             ],
-            "category": "Business Portfolio",
+            "category": "Business ",
             "status": "Completed",
             "features": [
                 "Showcase of business projects and works",

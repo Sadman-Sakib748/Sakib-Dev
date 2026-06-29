@@ -1,67 +1,132 @@
 [
-    {
-        "category": "Programming Languages",
-        "items": [
-            "JavaScript (ES6+)",
-            "TypeScript"
-        ]
-    },
-    {
-        "category": "Frontend Development",
-        "items": [
-            "React.js",
-            "Next.js",
-            "Vue.js",
-            "Redux",
-            "Tailwind CSS",
-            "Bootstrap",
-            "SCSS",
-            "Material UI",
-            "Ant Design",
-            "Next UI",
-            "ShadCN",
-            "Material Tailwind",
-            "DaisyUI"
-        ]
-    },
-    {
-        "category": "Backend Development",
-        "items": [
-            "Node.js",
-            "Express.js",
-            "Nest.js",
-            "MongoDB",
-            "Mongoose",
-            "PostgreSQL",
-            "Firebase",
-            "Socket.io",
-            "JWT",
-            "RESTful APIs"
-        ]
-    },
-    {
-        "category": "Concepts & Architecture",
-        "items": [
-            "Full Stack Development",
-            "SPA (Single Page Applications)",
-            "Microservices",
-            "API Development",
-            "Async & Concurrency",
-            "Design Patterns",
-            "Distributed Systems",
-            "Authentication",
-            "Problem Solving"
-        ]
-    },
-    {
-        "category": "Tools & Platforms",
-        "items": [
-            "Git",
-            "GitHub",
-            "Docker",
-            "Vercel",
-            "Netlify",
-            "Axios"
-        ]
-    }
+  {
+    "category": "Programming Languages",
+    "items": [
+      "JavaScript (ES6+)",
+      "TypeScript"
+    ]
+  },
+  {
+    "category": "Frontend Development",
+    "items": [
+      "HTML5",
+      "CSS3",
+      "SCSS",
+      "Tailwind CSS",
+      "Bootstrap",
+      "React.js",
+      "Next.js",
+      "Vue.js",
+      "Redux Toolkit",
+      "React Query (TanStack Query)",
+      "Framer Motion",
+      "Material UI",
+      "Material Tailwind",
+      "Ant Design",
+      "Next UI",
+      "ShadCN UI",
+      "DaisyUI"
+    ]
+  },
+  {
+    "category": "Backend Development",
+    "items": [
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "RESTful APIs",
+      "GraphQL",
+      "Socket.IO",
+      "JWT Authentication",
+      "OAuth 2.0",
+      "Passport.js",
+      "Firebase Authentication",
+      "Mongoose",
+      "Prisma ORM",
+      "Drizzle ORM",
+      "Zod",
+      "Axios",
+      "Bcrypt",
+      "Multer",
+      "Cloudinary"
+    ]
+  },
+  {
+    "category": "Databases",
+    "items": [
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Redis"
+    ]
+  },
+  {
+    "category": "AI Integration (Node.js)",
+    "items": [
+      "OpenAI API",
+      "Google Gemini API",
+      "Anthropic Claude API",
+      "AI Chatbot Development",
+      "Prompt Engineering",
+      "AI API Integration",
+      "AI Agent Integration",
+      "MCP (Model Context Protocol)"
+    ]
+  },
+  {
+    "category": "Cloud & DevOps",
+    "items": [
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
+      "CI/CD",
+      "Firebase",
+      "Firebase Console",
+      "Vercel",
+      "Netlify",
+      "Render",
+      "Railway"
+    ]
+  },
+  {
+    "category": "Concepts & Architecture",
+    "items": [
+      "Full Stack Development",
+      "SPA (Single Page Applications)",
+      "SSR (Server Side Rendering)",
+      "SSG (Static Site Generation)",
+      "API Development",
+      "API Design & Optimization",
+      "Authentication",
+      "Authorization (RBAC)",
+      "System Design",
+      "Scalable Systems",
+      "Microservices Architecture",
+      "Event-Driven Architecture",
+      "Asynchronous Programming",
+      "Async & Concurrency",
+      "Caching Strategies",
+      "Rate Limiting",
+      "WebSockets",
+      "Message Queues",
+      "Design Patterns",
+      "Problem Solving"
+    ]
+  },
+  {
+    "category": "Developer Tools",
+    "items": [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Postman",
+      "Swagger",
+      "Figma",
+      "ESLint",
+      "Prettier",
+      "npm",
+      "pnpm",
+      "Yarn"
+    ]
+  }
 ]

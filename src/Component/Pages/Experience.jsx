@@ -172,7 +172,7 @@ const Experience = () => {
                   {skillGroup.category}
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {skillGroup.items?.slice(0, 6).map((skill, i) => (
+                  {skillGroup.items?.map((skill, i) => (
                     <span
                       key={i}
                       className="bg-gray-700/70 px-2 py-0.5 rounded-full text-xs text-gray-300"

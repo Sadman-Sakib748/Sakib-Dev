@@ -19,8 +19,9 @@
       "TypeScript",
       "React.js",
       "Next.js",
+      "Redux toolkit",
       "Tailwind CSS",
-      "DaisyUI",
+      "Shadcn UI",
       "Material UI",
       "RESTful APIs"
     ],

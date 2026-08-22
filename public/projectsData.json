@@ -2,15 +2,15 @@
     "projectsData": [
         {
             "title": "FastFeast Food Delivery Platform",
-            "description": "Built a full-stack food delivery platform using Next.js, React, TypeScript, Express.js, MongoDB, and Node.js. Implemented secure authentication, food and restaurant management, cart and order processing, payment integration, coupon management, real-time order updates, image uploads, role-based access control, and secure REST APIs with production-ready security middleware.",
-            "image": "https://food-delivary-dun.vercel.app/",
+            "description": "A full-featured food delivery web application built with modern technologies, offering secure authentication, restaurant and food management, online ordering, payment processing, coupon management, real-time order tracking, and an admin dashboard for efficient platform management.",
+            "image": "https://i.ibb.co.com/JRRJTzt6/Screenshot-2026-08-22-140851.png",
             "technologies": [
                 "Next.js",
                 "React",
                 "TypeScript",
                 "Tailwind CSS",
-                "Express.js",
                 "Node.js",
+                "Express.js",
                 "MongoDB",
                 "Mongoose",
                 "JWT",
@@ -23,26 +23,25 @@
             "category": "Full Stack Web Application",
             "status": "Completed",
             "features": [
-                "User authentication and authorization",
+                "Secure user authentication and authorization",
                 "Role-based access control",
                 "Restaurant and food management",
-                "Food browsing and search",
-                "Shopping cart functionality",
-                "Food ordering system",
-                "Order tracking and management",
-                "Online payment integration with Stripe",
+                "Food browsing and search functionality",
+                "Shopping cart and order management",
+                "Online payment processing with Stripe",
                 "Coupon and discount management",
-                "Real-time order updates with Socket.IO",
-                "Image upload functionality",
+                "Real-time order tracking",
                 "Admin dashboard",
+                "Image upload functionality",
                 "Secure REST API",
                 "Rate limiting and security middleware",
-                "Redis-based caching and session support"
+                "Redis caching",
+                "Responsive UI design",
+                "Optimized application performance"
             ],
             "links": {
                 "live": "https://food-delivary-dun.vercel.app/",
-                "frontendGithub": "https://github.com/Sadman-Sakib748/Food-delivary",
-                "backendGithub": "https://github.com/Sadman-Sakib748/fasr-food"
+                "github": "https://github.com/Sadman-Sakib748/Food-delivary"
             }
         },
         {
@@ -111,9 +110,9 @@
             }
         },
         {
-            "title": "AI Portfolio ",
+            "title": "AI Portfolio",
             "description": "A modern AI-powered portfolio project built with Next.js, featuring an immersive 3D interactive UI, animated sections, and intelligent dashboard-style insights. Designed with a focus on smooth user experience, responsive design, and visually engaging performance.",
-            "image": "",
+            "image": "https://via.placeholder.com/600x400?text=AI+Portfolio",
             "technologies": [
                 "Next.js",
                 "React",
@@ -160,7 +159,7 @@
                 "MongoDB",
                 "Tailwind CSS"
             ],
-            "category": "Business ",
+            "category": "Business",
             "status": "Completed",
             "features": [
                 "Showcase of business projects and works",

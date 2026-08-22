@@ -1,6 +1,51 @@
 {
     "projectsData": [
         {
+            "title": "FastFeast Food Delivery Platform",
+            "description": "Built a full-stack food delivery platform using Next.js, React, TypeScript, Express.js, MongoDB, and Node.js. Implemented secure authentication, food and restaurant management, cart and order processing, payment integration, coupon management, real-time order updates, image uploads, role-based access control, and secure REST APIs with production-ready security middleware.",
+            "image": "https://food-delivary-dun.vercel.app/",
+            "technologies": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind CSS",
+                "Express.js",
+                "Node.js",
+                "MongoDB",
+                "Mongoose",
+                "JWT",
+                "NextAuth.js",
+                "Redis",
+                "Socket.IO",
+                "Stripe",
+                "Zod"
+            ],
+            "category": "Full Stack Web Application",
+            "status": "Completed",
+            "features": [
+                "User authentication and authorization",
+                "Role-based access control",
+                "Restaurant and food management",
+                "Food browsing and search",
+                "Shopping cart functionality",
+                "Food ordering system",
+                "Order tracking and management",
+                "Online payment integration with Stripe",
+                "Coupon and discount management",
+                "Real-time order updates with Socket.IO",
+                "Image upload functionality",
+                "Admin dashboard",
+                "Secure REST API",
+                "Rate limiting and security middleware",
+                "Redis-based caching and session support"
+            ],
+            "links": {
+                "live": "https://food-delivary-dun.vercel.app/",
+                "frontendGithub": "https://github.com/Sadman-Sakib748/Food-delivary",
+                "backendGithub": "https://github.com/Sadman-Sakib748/fasr-food"
+            }
+        },
+        {
             "title": "Event Ticket Management System",
             "description": "Built a full-stack event management system using Next.js, Express.js, MongoDB, and TypeScript. Implemented JWT authentication, role-based access control, event CRUD operations, ticket booking with QR codes, coupon management, payment handling, and secure REST APIs with Zod validation and security middleware.",
             "image": "https://i.ibb.co.com/fG9Bfhv2/Screenshot-2026-05-31-002834.png",
@@ -101,7 +146,6 @@
                 "github": "https://github.com/Sadman-Sakib748/ai-portfolio"
             }
         },
-       
         {
             "title": "Genesis Carpenter",
             "description": "Genesis Carpenter is a professional business portfolio website that showcases completed works, services, and project details. It features a modern UI, secure authentication system, and a dynamic admin panel for full website management.",
